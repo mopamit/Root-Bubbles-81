@@ -198,17 +198,20 @@ body{overflow-x:hidden}
 
 .field{position:relative;height:min(64vh,620px);min-height:440px;border-radius:22px;border:1px solid #dbe5ee;background:linear-gradient(180deg,#f3f8fd 0%,#fbfdff 55%,#fffdf8 100%);box-shadow:0 8px 24px #17365e10;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .bubbleLayer{position:absolute;inset:0}
-.bubble{position:absolute;width:var(--bs,80px);height:var(--bs,80px);border-radius:50%;border:3px solid #17365e;background:radial-gradient(circle at 32% 28%,#ffffff 0%,#eef5fc 45%,#d6e6f6 100%);box-shadow:0 6px 14px #17365e22, inset 0 -4px 10px #17365e14;display:grid;place-items:center;cursor:grab;padding:0;color:#17365e;touch-action:none;transition:border-color .15s, box-shadow .15s}
-.bubble:hover{box-shadow:0 0 0 7px #8320581c,0 6px 14px #17365e22}
-.bubble.dragging{cursor:grabbing;z-index:5;box-shadow:0 0 0 9px #83205822,0 12px 22px #17365e33}
-.bubble.selected{border-color:var(--burg);box-shadow:0 0 0 8px #83205833,0 6px 14px #17365e22}
+.bubble{position:absolute;width:var(--bs,80px);height:var(--bs,80px);border-radius:50%;border:0;padding:0;background:transparent center/contain no-repeat;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 10px #17365e2e);transition:box-shadow .12s}
+.bubble:hover{box-shadow:0 0 0 6px #8320581c}
+.bubble.dragging{cursor:grabbing;z-index:5;box-shadow:0 0 0 8px #83205826;filter:drop-shadow(0 12px 16px #17365e44)}
+.bubble.selected{box-shadow:0 0 0 4px var(--burg),0 0 0 10px #83205833}
 .bubble:focus-visible{outline:3px solid var(--burg);outline-offset:4px}
 .bubble.shake{animation:shake .4s ease}
 @keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 .bubble.pop{animation:pop .45s ease forwards;pointer-events:none}
-@keyframes pop{60%{transform:scale(1.25);opacity:.9;border-color:#6db580}100%{transform:scale(1.5);opacity:0;border-color:#6db580}}
-.bubble.burst{animation:burst .5s ease forwards;pointer-events:none}
-@keyframes burst{100%{transform:scale(.6);opacity:0;border-color:#832058}}
+@keyframes pop{50%{transform:scale(1.18);opacity:.95;filter:drop-shadow(0 0 14px #6db580)}100%{transform:scale(1.45);opacity:0;filter:drop-shadow(0 0 18px #6db580)}}
+.bubble.burst{animation:burst .45s ease-out forwards;pointer-events:none}
+/* התפוצצות: הבועה מתנפחת ונעלמת, עם טבעת שמתרחבת */
+@keyframes burst{30%{transform:scale(1.12)}100%{transform:scale(1.6);opacity:0}}
+.burstRing{position:absolute;border-radius:50%;border:3px solid #83205899;pointer-events:none;animation:ring .5s ease-out forwards}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.7);opacity:0}}
 
 .rad{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:flex-start;font-family:Georgia,'Times New Roman',serif;font-weight:700;white-space:nowrap}
 .rad .sign{font-size:1.05em;line-height:1;margin-right:-1px}
@@ -269,7 +272,7 @@ body{overflow-x:hidden}
 
   <div class="mainWrap">
     <div class="hud">
-      <div class="chip"><img src="assets/game_levels_circle.svg" alt=""><div><div class="chipLabel">שלב</div><div id="stageVal" class="chipValue">1/3</div></div></div>
+      <div class="chip"><img src="assets/game_levels_circle.svg" alt=""><div><div class="chipLabel">שלב</div><div id="stageVal" class="chipValue">1/2</div></div></div>
       <div class="chip"><img src="assets/star_circle.svg" alt=""><div><div class="chipLabel">בועות</div><div id="bubbleVal" class="chipValue">0/12</div></div></div>
       <div class="chip"><img src="assets/coins_circle.svg" alt=""><div><div class="chipLabel">מטבעות</div><div id="coinsVal" class="chipValue coinsVal">0</div></div></div>
       <div class="chip"><div id="hearts" class="heartBox" role="img" aria-label="3 חיים"><img src="assets/heart_circle.svg" alt=""><span id="heartNum" class="heartNum" aria-hidden="true">3</span></div><div><div class="chipLabel">חיים</div><div id="livesVal" class="chipValue">3</div></div></div>
@@ -289,12 +292,12 @@ body{overflow-x:hidden}
     <div class="introTitle">בועות השורשים</div>
     <div class="introSub">לפני שמתחילים – כך משחקים</div>
     <ul class="introList">
-      <li>מלמעלה נופלות <strong>בועות עם שורשים</strong>, למשל <span class="rad"><span class="sign">√</span><span class="radicand">30</span></span>.</li>
-      <li><strong>גוררים</strong> כל בועה לקטע הנכון על ציר המספרים – או <strong>לוחצים</strong> על הבועה ואז על הקטע.
-        <span class="rad"><span class="sign">√</span><span class="radicand">30</span></span> נמצא בין 5 ל־6, כי <span class="mathLtr">25 &lt; 30 &lt; 36</span>.</li>
-      <li>טעות אחת על בועה – אפשר לנסות שוב. שתי טעויות, או בועה שמגיעה לציר – <strong>יורד חיים</strong>. יש 3 חיים.</li>
-      <li><strong>מטבעות:</strong> 10 על תשובה נכונה בניסיון הראשון, 5 בניסיון השני.</li>
-      <li>3 שלבים, 12 בועות בכל שלב. בשלב הראשון מופיעים מתחת לציר <strong>הריבועים</strong> של המספרים.</li>
+      <li>במשחק הזה תקבלו <strong>בועות עם שורשים</strong> שיורדות בהדרגה מלמעלה.</li>
+      <li>עליכם <strong>לגרור</strong> את הבועה למקטע המתאים לה על ציר המספרים, לפני שהיא מתפוצצת.</li>
+      <li>איך יודעים? לפי המספרים הקרובים שהשורשים שלהם הם מספר שלם.<br>
+        למשל, את הבועה <span class="rad"><span class="sign">√</span><span class="radicand">30</span></span> יש לגרור למקטע שבין 5 ל־6, כי <span class="mathLtr">25 &lt; 30 &lt; 36</span>.</li>
+      <li>לכל בועה יש שני ניסיונות: הצלחה בניסיון הראשון – <strong>10 מטבעות</strong>, בניסיון השני – <strong>5 מטבעות</strong>.</li>
+      <li>שתי טעויות באותה בועה, או בועה שהתפוצצה – <strong>פסילה</strong>, ויורד לב. אחרי 3 פסילות המשחק נגמר.</li>
     </ul>
     <button id="startBtn" class="artBtn startBtn" aria-label="התחל"><img src="assets/button_start_rect.svg" alt=""></button>
   </div>
@@ -352,9 +355,7 @@ body{overflow-x:hidden}
     {min:1,max:10, hints:true,  lo:2,  hi:99,  count:12, fall:16, maxActive:2, gap:3.4, title:'שלב 1', sub:'שורשים עד √99 – עם רמזים',
      notes:['מתחת לכל מספר על הציר מופיע הריבוע שלו באפור.','למשל מתחת ל־5 כתוב 25, ומתחת ל־6 כתוב 36.']},
     {min:1,max:10, hints:false, lo:2,  hi:99,  count:12, fall:13, maxActive:2, gap:3.0, title:'שלב 2', sub:'שורשים עד √99 – בלי רמזים',
-     notes:['הריבועים כבר לא מופיעים מתחת לציר.','הבועות נופלות קצת יותר מהר.']},
-    {min:5,max:15, hints:false, lo:26, hi:224, count:12, fall:12, maxActive:3, gap:2.7, title:'שלב 3', sub:'שורשים עד √224 – ציר מ־5 עד 15',
-     notes:['מספרים גדולים יותר: צריך לזכור ריבועים עד 15² = 225.','יכולות ליפול עד שלוש בועות בבת אחת.']}
+     notes:['הריבועים כבר לא מופיעים מתחת לציר.','הבועות נופלות קצת יותר מהר.']}
   ];
   const LIVES=3;
 
@@ -370,10 +371,6 @@ body{overflow-x:hidden}
     const nearCount=Math.round(st.count*0.4);
     for(const n of shuffle(near.slice())){ if(chosen.size>=nearCount) break; chosen.add(n); }
     let pool=shuffle(all.filter(n=>!chosen.has(n)));
-    if(st.lo>=26){ // בשלב 3 – רוב המספרים מעל 100
-      const big=pool.filter(n=>n>100), small=pool.filter(n=>n<=100);
-      pool=[...big.slice(0,8),...small.slice(0,4),...big.slice(8)];
-    }
     for(const n of pool){ if(chosen.size>=st.count) break; chosen.add(n); }
     // לא שתי בועות רצופות מאותו קטע
     let arr=shuffle([...chosen]);
@@ -397,7 +394,7 @@ body{overflow-x:hidden}
   function measure(){
     const r=field.getBoundingClientRect();
     geo.W=r.width; geo.H=r.height;
-    geo.bs=geo.W<560?66:80;
+    geo.bs=geo.W<560?78:100;
     geo.lz=geo.W<560?118:132;
     geo.pad=geo.W<560?20:34;
     field.style.setProperty('--bs',geo.bs+'px');
@@ -441,8 +438,8 @@ body{overflow-x:hidden}
   function spawn(){
     const n=queue.shift(); if(n===undefined) return;
     const el=document.createElement('button');
-    el.type='button'; el.className='bubble'; el.innerHTML=radHTML(n);
-    el.setAttribute('aria-label',`שורש ${n}`);
+    el.type='button'; el.className='bubble'; el.style.backgroundImage=`url('assets/bubbles/${n}.webp')`;
+    el.setAttribute('aria-label',`שורש ${n}`); el.title=`√${n}`;
     const b={id:nextId++,n,el,x:0,y:-geo.bs,wrongs:0,held:false,drag:null};
     // מיקום אופקי שלא חופף לבועות שנמצאות למעלה
     let x=0;
@@ -461,6 +458,8 @@ body{overflow-x:hidden}
     active=active.filter(o=>o!==b);
     if(selected===b) setSelected(null);
     b.el.classList.add(cls);
+    if(cls==='burst'){ const r=document.createElement('div'); r.className='burstRing';
+      r.style.cssText=`left:${b.x}px;top:${b.y}px;width:${geo.bs}px;height:${geo.bs}px`; layer.appendChild(r); setTimeout(()=>r.remove(),550); }
     setTimeout(()=>b.el.remove(),500);
     resolved++; updateHud();
   }
@@ -520,7 +519,7 @@ body{overflow-x:hidden}
       for(const b of active.slice()){
         if(b.held) continue;
         b.y+=v*dt; place(b);
-        if(b.y>=floorY) miss(b,'הבועה הגיעה לציר.');
+        if(b.y>=floorY) miss(b,'הבועה התפוצצה.');
       }
       lastSpawn+=dt;
       if(queue.length&&active.length<st().maxActive&&(lastSpawn>=st().gap||active.length===0)){ spawn(); lastSpawn=0; }
@@ -617,6 +616,7 @@ body{overflow-x:hidden}
     q('stageOverlay').classList.remove('show');
     layer.innerHTML=''; active=[]; selected=null; dots=[]; resolved=0;
     queue=makeValues(st());
+    queue.forEach(n=>{ const im=new Image(); im.src=`assets/bubbles/${n}.webp`; });
     buildAxis(); updateHud();
     showFb('',DEFAULT_FB);
     running=true; paused=false; lastSpawn=st().gap; lastFrame=0;
@@ -642,7 +642,7 @@ body{overflow-x:hidden}
     const total=STAGES.slice(0,stageIdx).reduce((a,s)=>a+s.count,0)+resolved;
     q('resultIcon').src=won?'assets/trophy_circle.svg':'assets/star_circle.svg';
     q('resultTitle').textContent=won?'כל הכבוד – סיימתם את כל השלבים!':'המשחק נגמר';
-    q('resultText').textContent=(won?`עברתם את שלושת השלבים עם ${lives} ${lives===1?'חיים':'חיים'} שנשארו.`:`הגעתם לשלב ${stageIdx+1} וטיפלתם ב־${total} בועות.`)+(isRecord&&coins>0?' שיא אישי חדש!':'');
+    q('resultText').textContent=(won?`עברתם את שני השלבים עם ${lives} ${lives===1?'חיים':'חיים'} שנשארו.`:`הגעתם לשלב ${stageIdx+1} וטיפלתם ב־${total} בועות.`)+(isRecord&&coins>0?' שיא אישי חדש!':'');
     q('rCoins').textContent=coins; q('rFirst').textContent=`${firstTry}/${total}`; q('rStage').textContent=`${stageIdx+1}/${STAGES.length}`; q('rBest').textContent=best;
     q('overlay').classList.add('show');
     playSound('finish');
